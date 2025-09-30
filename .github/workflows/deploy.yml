@@ -1,0 +1,212 @@
+name: Deploy Sydney Adventures
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+        - staging
+        - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Create production environment file
+      if: github.ref == 'refs/heads/main' || github.event.inputs.environment == 'production'
+      run: |
+        cat > .env << EOF
+        REACT_APP_NAME=Sydney Adventures
+        REACT_APP_VERSION=1.0.0
+        REACT_APP_ENV=production
+        REACT_APP_PHONE=0408660395
+        REACT_APP_EMAIL=info@sydneyadventures.com.au
+        REACT_APP_WEBSITE=https://sydneyadventures.com.au
+        REACT_APP_BUSINESS_NAME=Sydney Adventures Bus and Coach Hire
+        REACT_APP_TAGLINE=Making every journey an adventure!
+        REACT_APP_ADDRESS=Sydney, NSW, Australia
+        REACT_APP_AWS_REGION=${{ secrets.AWS_REGION }}
+        REACT_APP_S3_BUCKET=${{ secrets.S3_BUCKET_PROD }}
+        REACT_APP_CLOUDFRONT_DOMAIN=${{ secrets.CLOUDFRONT_DOMAIN_PROD }}
+        REACT_APP_API_BASE_URL=https://api.sydneyadventures.com.au
+        REACT_APP_BOOKING_ENDPOINT=/api/bookings
+        REACT_APP_CONTACT_ENDPOINT=/api/contact
+        REACT_APP_PAYMENT_ENDPOINT=/api/payments
+        REACT_APP_ENABLE_BOOKING=true
+        REACT_APP_ENABLE_PAYMENTS=true
+        REACT_APP_ENABLE_ANALYTICS=true
+        REACT_APP_ENABLE_CHAT=true
+        REACT_APP_ENABLE_REVIEWS=true
+        REACT_APP_ENABLE_DEBUG=false
+        REACT_APP_DEBUG=false
+        REACT_APP_MOCK_API=false
+        REACT_APP_SHOW_DEV_TOOLS=false
+        GENERATE_SOURCEMAP=false
+        FAST_REFRESH=false
+        REACT_APP_USE_MOCK_PAYMENTS=false
+        REACT_APP_USE_MOCK_EMAIL=false
+        REACT_APP_USE_MOCK_SMS=false
+        REACT_APP_GOOGLE_MAPS_API_KEY=${{ secrets.REACT_APP_GOOGLE_MAPS_API_KEY }}
+        REACT_APP_GOOGLE_ANALYTICS_ID=${{ secrets.REACT_APP_GOOGLE_ANALYTICS_ID }}
+        REACT_APP_STRIPE_PUBLIC_KEY=${{ secrets.REACT_APP_STRIPE_PUBLIC_KEY }}
+        REACT_APP_PAYPAL_CLIENT_ID=${{ secrets.REACT_APP_PAYPAL_CLIENT_ID }}
+        REACT_APP_ABN=${{ secrets.REACT_APP_ABN }}
+        REACT_APP_SES_REGION=ap-southeast-2
+        REACT_APP_FROM_EMAIL=noreply@sydneyadventures.com.au
+        REACT_APP_CONTACT_EMAIL=info@sydneyadventures.com.au
+        REACT_APP_FACEBOOK_URL=${{ secrets.REACT_APP_FACEBOOK_URL }}
+        REACT_APP_INSTAGRAM_URL=${{ secrets.REACT_APP_INSTAGRAM_URL }}
+        REACT_APP_TWITTER_URL=${{ secrets.REACT_APP_TWITTER_URL }}
+        REACT_APP_LINKEDIN_URL=${{ secrets.REACT_APP_LINKEDIN_URL }}
+        REACT_APP_CORS_ENABLED=false
+        REACT_APP_HTTPS_REQUIRED=true
+        REACT_APP_SECURE_COOKIES=true
+        REACT_APP_LOG_LEVEL=error
+        REACT_APP_CONSOLE_LOGS=false
+        REACT_APP_LAZY_LOADING=true
+        REACT_APP_CODE_SPLITTING=true
+        REACT_APP_SERVICE_WORKER=true
+        REACT_APP_PWA_ENABLED=true
+        REACT_APP_SSL_REDIRECT=true
+        REACT_APP_HSTS_ENABLED=true
+        EOF
+        
+    - name: Create staging environment file
+      if: github.ref != 'refs/heads/main' && github.event.inputs.environment != 'production'
+      run: |
+        cat > .env << EOF
+        REACT_APP_NAME=Sydney Adventures (Staging)
+        REACT_APP_VERSION=1.0.0-staging
+        REACT_APP_ENV=staging
+        REACT_APP_PHONE=0408660395
+        REACT_APP_EMAIL=staging@sydneyadventures.com.au
+        REACT_APP_WEBSITE=https://staging.sydneyadventures.com.au
+        REACT_APP_BUSINESS_NAME=Sydney Adventures Bus and Coach Hire (Staging)
+        REACT_APP_TAGLINE=Making every journey an adventure! (Staging)
+        REACT_APP_ADDRESS=Sydney, NSW, Australia
+        REACT_APP_AWS_REGION=${{ secrets.AWS_REGION }}
+        REACT_APP_S3_BUCKET=${{ secrets.S3_BUCKET_STAGING }}
+        REACT_APP_CLOUDFRONT_DOMAIN=${{ secrets.CLOUDFRONT_DOMAIN_STAGING }}
+        REACT_APP_API_BASE_URL=https://staging-api.sydneyadventures.com.au
+        REACT_APP_BOOKING_ENDPOINT=/api/bookings
+        REACT_APP_CONTACT_ENDPOINT=/api/contact
+        REACT_APP_PAYMENT_ENDPOINT=/api/payments
+        REACT_APP_ENABLE_BOOKING=true
+        REACT_APP_ENABLE_PAYMENTS=false
+        REACT_APP_ENABLE_ANALYTICS=false
+        REACT_APP_ENABLE_CHAT=false
+        REACT_APP_ENABLE_REVIEWS=true
+        REACT_APP_ENABLE_DEBUG=true
+        REACT_APP_DEBUG=true
+        REACT_APP_MOCK_API=true
+        REACT_APP_SHOW_DEV_TOOLS=true
+        GENERATE_SOURCEMAP=true
+        FAST_REFRESH=false
+        REACT_APP_USE_MOCK_PAYMENTS=true
+        REACT_APP_USE_MOCK_EMAIL=true
+        REACT_APP_USE_MOCK_SMS=true
+        REACT_APP_CORS_ENABLED=true
+        REACT_APP_HTTPS_REQUIRED=false
+        REACT_APP_LOG_LEVEL=debug
+        REACT_APP_CONSOLE_LOGS=true
+        REACT_APP_LAZY_LOADING=false
+        REACT_APP_CODE_SPLITTING=false
+        REACT_APP_SERVICE_WORKER=false
+        EOF
+        
+    - name: Build application
+      run: npm run build
+      
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v2
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ secrets.AWS_REGION }}
+        
+    - name: Deploy to S3 (Production)
+      if: github.ref == 'refs/heads/main' || github.event.inputs.environment == 'production'
+      run: |
+        # Upload static files with long cache
+        aws s3 sync build/static/ s3://${{ secrets.S3_BUCKET_PROD }}/static/ \
+          --delete \
+          --cache-control "public, max-age=31536000, immutable"
+        
+        # Upload HTML files with short cache
+        aws s3 sync build/ s3://${{ secrets.S3_BUCKET_PROD }}/ \
+          --exclude "static/*" \
+          --cache-control "public, max-age=0, must-revalidate"
+        
+        # Set correct content type for HTML
+        aws s3 cp build/index.html s3://${{ secrets.S3_BUCKET_PROD }}/index.html \
+          --content-type "text/html" \
+          --cache-control "public, max-age=0, must-revalidate"
+        
+    - name: Deploy to S3 (Staging)
+      if: github.ref != 'refs/heads/main' && github.event.inputs.environment != 'production'
+      run: |
+        # Upload static files with long cache
+        aws s3 sync build/static/ s3://${{ secrets.S3_BUCKET_STAGING }}/static/ \
+          --delete \
+          --cache-control "public, max-age=31536000, immutable"
+        
+        # Upload HTML files with short cache
+        aws s3 sync build/ s3://${{ secrets.S3_BUCKET_STAGING }}/ \
+          --exclude "static/*" \
+          --cache-control "public, max-age=0, must-revalidate"
+        
+        # Set correct content type for HTML
+        aws s3 cp build/index.html s3://${{ secrets.S3_BUCKET_STAGING }}/index.html \
+          --content-type "text/html" \
+          --cache-control "public, max-age=0, must-revalidate"
+        
+    - name: Invalidate CloudFront (Production)
+      if: github.ref == 'refs/heads/main' || github.event.inputs.environment == 'production'
+      run: |
+        if [ -n "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID_PROD }}" ]; then
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID_PROD }} \
+            --paths "/*"
+        else
+          echo "CloudFront distribution ID not configured for production"
+        fi
+        
+    - name: Invalidate CloudFront (Staging)
+      if: github.ref != 'refs/heads/main' && github.event.inputs.environment != 'production'
+      run: |
+        if [ -n "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID_STAGING }}" ]; then
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID_STAGING }} \
+            --paths "/*"
+        else
+          echo "CloudFront distribution ID not configured for staging"
+        fi
+          
+    - name: Deployment Summary
+      run: |
+        echo "🎉 Deployment completed successfully!"
+        echo "Environment: ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production' || 'staging') }}"
+        echo "Build size: $(du -sh build/ | cut -f1)"
+        echo "Commit: ${{ github.sha }}"
+        echo "Branch: ${{ github.ref_name }}" 

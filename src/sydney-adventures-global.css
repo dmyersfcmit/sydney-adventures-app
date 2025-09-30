@@ -1,0 +1,673 @@
+/* ========================================
+   SYDNEY ADVENTURES - GLOBAL CSS STYLES
+   Modern responsive design based on existing brand identity
+   ======================================== */
+
+/* ========================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ======================================== */
+:root {
+  /* Primary Brand Colors - Based on existing site analysis */
+  --primary-blue: #1e3a8a;           /* Deep blue from banner */
+  --primary-orange: #f97316;         /* Vibrant orange from banner */
+  --primary-yellow: #fbbf24;         /* Golden yellow accent */
+  --primary-white: #ffffff;          /* Clean white */
+  
+  /* Sydney-inspired Color Palette */
+  --sydney-harbor-blue: #0ea5e9;     /* Harbor blue */
+  --sydney-bridge-orange: #ea580c;   /* Bridge orange */
+  --australian-gold: #f59e0b;        /* Australian gold */
+  --ocean-teal: #0d9488;             /* Ocean teal */
+  
+  /* Neutral Colors */
+  --dark-navy: #1e293b;              /* Dark navy for text */
+  --medium-gray: #64748b;            /* Medium gray for secondary text */
+  --light-gray: #f1f5f9;             /* Light gray for backgrounds */
+  --border-gray: #e2e8f0;            /* Border color */
+  
+  /* Party Bus Theme Colors */
+  --party-purple: #7c3aed;           /* Party purple */
+  --party-pink: #ec4899;             /* Party pink */
+  --party-green: #10b981;            /* Party green */
+  --party-red: #ef4444;              /* Party red */
+  
+  /* Typography */
+  --font-primary: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-heading: 'Poppins', 'Arial Black', sans-serif;
+  --font-display: 'Fredoka One', cursive; /* Fun display font for party theme */
+  
+  /* Font Sizes - Responsive Scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  
+  /* Spacing Scale */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  
+  /* Border Radius */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.5rem;   /* 8px */
+  --radius-lg: 0.75rem;  /* 12px */
+  --radius-xl: 1rem;     /* 16px */
+  --radius-2xl: 1.5rem;  /* 24px */
+  --radius-full: 9999px; /* Full rounded */
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--dark-navy);
+  background-color: var(--primary-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+  color: var(--dark-navy);
+}
+
+h1 {
+  font-size: var(--text-5xl);
+  font-family: var(--font-display);
+  color: var(--primary-blue);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: var(--text-4xl);
+  color: var(--primary-orange);
+}
+
+h3 {
+  font-size: var(--text-3xl);
+  color: var(--sydney-harbor-blue);
+}
+
+h4 {
+  font-size: var(--text-2xl);
+}
+
+h5 {
+  font-size: var(--text-xl);
+}
+
+h6 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin-bottom: var(--space-4);
+  color: var(--medium-gray);
+}
+
+a {
+  color: var(--sydney-harbor-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-orange);
+  text-decoration: underline;
+}
+
+/* ========================================
+   HEADER & NAVIGATION
+   ======================================== */
+.header {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--sydney-harbor-blue) 100%);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-banner {
+  background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-yellow) 50%, var(--primary-orange) 100%);
+  padding: var(--space-2) 0;
+  text-align: center;
+}
+
+.header-banner img {
+  max-height: 80px;
+  width: auto;
+}
+
+.navbar {
+  padding: var(--space-4) 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--primary-white);
+  font-weight: 900;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: var(--space-6);
+}
+
+.nav-item a {
+  color: var(--primary-white);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.nav-item a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   BUTTONS & INTERACTIVE ELEMENTS
+   ======================================== */
+.btn {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-base);
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-orange) 0%, var(--sydney-bridge-orange) 100%);
+  color: var(--primary-white);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--sydney-bridge-orange) 0%, var(--primary-orange) 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--sydney-harbor-blue) 0%, var(--primary-blue) 100%);
+  color: var(--primary-white);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--sydney-harbor-blue) 100%);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+}
+
+.btn-party {
+  background: linear-gradient(135deg, var(--party-purple) 0%, var(--party-pink) 100%);
+  color: var(--primary-white);
+  font-family: var(--font-display);
+  animation: party-pulse 2s infinite;
+}
+
+@keyframes party-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+}
+
+.btn-outline:hover {
+  background: var(--primary-blue);
+  color: var(--primary-white);
+}
+
+/* Phone Number Highlight - Based on existing site */
+.phone-highlight {
+  background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--australian-gold) 100%);
+  color: var(--dark-navy);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-xl);
+  box-shadow: var(--shadow-lg);
+  display: inline-block;
+  animation: phone-glow 3s ease-in-out infinite;
+}
+
+@keyframes phone-glow {
+  0%, 100% { box-shadow: var(--shadow-lg); }
+  50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+}
+
+/* ========================================
+   LAYOUT & CONTAINERS
+   ======================================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 var(--space-4);
+}
+
+.section {
+  padding: var(--space-16) 0;
+}
+
+.section-hero {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--sydney-harbor-blue) 50%, var(--ocean-teal) 100%);
+  color: var(--primary-white);
+  text-align: center;
+  padding: var(--space-20) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="party" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23party)"/></svg>');
+  opacity: 0.3;
+}
+
+.section-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   CARDS & CONTENT BLOCKS
+   ======================================== */
+.card {
+  background: var(--primary-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-gray);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+}
+
+.card-header {
+  border-bottom: 2px solid var(--light-gray);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.card-title {
+  color: var(--primary-blue);
+  margin-bottom: var(--space-2);
+}
+
+.service-card {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-white) 0%, var(--light-gray) 100%);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(135deg, var(--primary-orange), var(--sydney-harbor-blue), var(--party-purple));
+  border-radius: var(--radius-xl);
+  z-index: -1;
+}
+
+.service-icon {
+  font-size: var(--text-5xl);
+  color: var(--primary-orange);
+  margin-bottom: var(--space-4);
+}
+
+/* ========================================
+   FORMS
+   ======================================== */
+.form-group {
+  margin-bottom: var(--space-5);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: var(--dark-navy);
+  margin-bottom: var(--space-2);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--border-gray);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  transition: all var(--transition-fast);
+  background-color: var(--primary-white);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--sydney-harbor-blue);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ========================================
+   PARTY BUS SPECIFIC STYLES
+   ======================================== */
+.party-section {
+  background: linear-gradient(135deg, var(--party-purple) 0%, var(--party-pink) 50%, var(--party-red) 100%);
+  color: var(--primary-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.party-section::before {
+  content: '🎉 🎊 🚌 🎵 🎉 🎊 🚌 🎵';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: var(--text-6xl);
+  opacity: 0.1;
+  animation: party-float 20s linear infinite;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@keyframes party-float {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.party-feature {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+  color: var(--primary-white);
+  padding: var(--space-16) 0 var(--space-8) 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.footer-section h4 {
+  color: var(--primary-orange);
+  margin-bottom: var(--space-4);
+}
+
+.footer-section a {
+  color: var(--light-gray);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.footer-section a:hover {
+  color: var(--primary-orange);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--space-6);
+  text-align: center;
+  color: var(--light-gray);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+  :root {
+    --text-5xl: 2.5rem;
+    --text-4xl: 2rem;
+    --text-3xl: 1.5rem;
+  }
+  
+  .nav-menu {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .nav-container {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .section {
+    padding: var(--space-12) 0;
+  }
+  
+  .section-hero {
+    padding: var(--space-16) 0;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: var(--space-3);
+  }
+  
+  .phone-highlight {
+    font-size: var(--text-lg);
+    padding: var(--space-2) var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-3);
+  }
+  
+  h1 {
+    font-size: var(--text-4xl);
+  }
+  
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-8 { margin-bottom: var(--space-8); }
+
+.mt-0 { margin-top: 0; }
+.mt-4 { margin-top: var(--space-4); }
+.mt-8 { margin-top: var(--space-8); }
+
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }
+.p-8 { padding: var(--space-8); }
+
+.hidden { display: none; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.grid { display: grid; }
+
+.justify-center { justify-content: center; }
+.items-center { align-items: center; }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+
+.rounded { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+/* ========================================
+   ANIMATIONS & EFFECTS
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Hover effects for interactive elements */
+.hover-lift {
+  transition: transform var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.btn:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: 2px solid var(--primary-orange);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-blue: #000080;
+    --primary-orange: #ff4500;
+    --dark-navy: #000000;
+    --medium-gray: #404040;
+  }
+} 
